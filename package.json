@@ -1,0 +1,17 @@
+{
+  "name": "appointment-system",
+  "version": "1.0.0",
+  "description": "Appointment Registration and Notification System built on @keshavsoft/kschema",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@keshavsoft/kschema": "^1.18.1"
+  },
+  "type": "module"
+}

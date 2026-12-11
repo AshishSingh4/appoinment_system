@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor Interface | Appointments</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Registration / Doctor Interface</h1>
+    <div class="live"><span id="liveDot" class="dot"></span><span id="liveText">Connecting...</span>
+      &nbsp;|&nbsp; <a href="/display" target="_blank" rel="noopener">Open display screen</a></div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Register patient</h2>
+      <form id="registerForm" novalidate>
+        <label for="name">Patient name</label>
+        <input id="name" name="name" autocomplete="off" required minlength="2" maxlength="60">
+        <label for="mobile">Mobile number</label>
+        <input id="mobile" name="mobile" inputmode="tel" autocomplete="off" placeholder="10 digits, e.g. 9876543210" required>
+        <button class="full" type="submit">Register &amp; get appointment number</button>
+        <div id="formMessage" class="message" role="status"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Registered appointments</h2>
+        <button id="callNextBtn" type="button" disabled>Call next patient</button>
+      </div>
+      <div class="stats" aria-label="Queue summary">
+        <span class="stat"><b id="sWaiting">0</b> Waiting</span>
+        <span class="stat"><b id="sCalled">0</b> Called</span>
+        <span class="stat"><b id="sCompleted">0</b> Completed</span>
+        <span class="stat"><b id="sTotal">0</b> Total</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>No.</th><th>Patient</th><th>Mobile</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="empty" hidden>No appointments registered yet.</div>
+      <div id="listMessage" class="message error" role="alert"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/doctor.js"></script>
+</body>
+</html>

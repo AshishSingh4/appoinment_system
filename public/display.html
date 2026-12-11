@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Display Interface | Appointments</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="display">
+  <header class="top">
+    <h1>Now calling</h1>
+    <div class="live">
+      <span id="liveDot" class="dot"></span><span id="liveText">Connecting...</span>
+      <button id="soundBtn" class="secondary" type="button">Enable sound</button>
+    </div>
+  </header>
+
+  <main id="stage" class="stage" aria-live="polite">
+    <div id="idle" class="idle">Waiting for the doctor to call an appointment...</div>
+    <div id="called" hidden>
+      <div class="label">Appointment number</div>
+      <div id="number" class="number"></div>
+      <div id="patient" class="patient"></div>
+      <span id="status" class="badge"></span>
+    </div>
+  </main>
+
+  <footer class="queue">
+    <section class="panel">
+      <h3>Next in queue <span id="waitingCount" class="muted"></span></h3>
+      <div id="nextInfo" class="next">No one waiting</div>
+    </section>
+    <section class="panel">
+      <h3>Recently called</h3>
+      <ul id="recent" class="recent"></ul>
+    </section>
+  </footer>
+
+  <script type="module" src="/display.js"></script>
+</body>
+</html>
